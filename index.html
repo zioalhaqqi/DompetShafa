@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dompet Shafa">
+<title>Dompet Shafa 2027</title>
+<meta name="claude:search" content="Aplikasi catatan keuangan harian berbahasa Indonesia. Catat uang masuk dan keluar, lihat pengeluaran hari ini, sisa uang, dan rekap bulanan. Tampilan seperti aplikasi ponsel.">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--tx:#0e1b30;--mu:#5d6b82;--ac:#1457c4;--on:#fff;--ln:#dde5f0;--in:#13805a;--out:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#141d2e;--tx:#eef3fb;--mu:#9aabc4;--ac:#79a9ff;--on:#06142e;--ln:#26344d;--in:#5fd39a;--out:#ff8595;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#141d2e;--tx:#eef3fb;--mu:#9aabc4;--ac:#79a9ff;--on:#06142e;--ln:#26344d;--in:#5fd39a;--out:#ff8595;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px -apple-system,system-ui,sans-serif}
+main{max-width:440px;margin:auto;padding:16px 16px 90px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(14,40,90,.08)}
+.hero{background:linear-gradient(135deg,var(--ac),#8e3f7a);color:#fff;padding:22px}
+h1{font:600 26px Georgia,serif;margin:4px 4px 14px}
+.hero>div:first-child{color:#bcd4ff;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.big{font-size:32px;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.mu{color:var(--mu);font-size:13px}
+input,select,textarea,button{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);margin-top:8px;min-width:0}
+button{background:var(--ac);color:var(--on);border:0;font-weight:600}
+.x{width:auto;margin:0;padding:6px 10px;background:none;color:var(--mu)}
+.item{padding:10px 0;border-bottom:1px solid var(--ln)}
+.in{color:var(--in)}.out{color:var(--out)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;background:var(--card);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{margin:0;background:none;color:var(--mu)}
+nav button.on{background:var(--ac);color:var(--on)}
+[hidden]{display:none}
+
+body{font-family:ui-rounded,-apple-system,system-ui,sans-serif;background:radial-gradient(circle at 90% 0,rgba(22,104,214,.14),transparent 45%),var(--bg);min-height:100vh}
+main{padding:20px 18px 110px}
+h1{font:700 28px ui-serif,Georgia,serif;margin:0 4px 2px}
+.sub{margin:0 4px 16px}
+.card{border:1px solid var(--ln);border-radius:28px;box-shadow:0 14px 34px rgba(14,40,90,.09)}
+.hero{border:0;position:relative;overflow:hidden;background:linear-gradient(140deg,#06183d,#0b3a82 60%,#1668d6);padding:26px}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12);right:-50px;top:-60px}
+.hero>div:first-child{color:#bcd4ff;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.big{font-size:42px;letter-spacing:-1px;margin:4px 0 16px}
+#bal{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:8px 14px;font-size:14px}
+input,select,textarea{border-radius:16px;padding:14px}
+#amt{font-size:30px;font-weight:700;text-align:center;border:0;background:transparent;border-bottom:2px solid var(--ln);border-radius:0}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.seg{grid-template-columns:1fr 1fr}
+.chips button{margin:0;padding:10px 2px;background:var(--bg);color:var(--mu);border:1px solid var(--ln);font-size:12px}
+.chips button span{display:block;font-size:22px}
+.chips button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+#add{border-radius:99px;padding:15px;margin-top:14px;background:linear-gradient(90deg,#0b3a82,#1668d6);color:#fff;box-shadow:0 10px 22px rgba(20,87,196,.35)}
+.ic{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--bg);font-size:20px}
+#donut{width:170px;height:170px;border-radius:50%;margin:16px auto;-webkit-mask:radial-gradient(circle,transparent 55%,#000 56%);mask:radial-gradient(circle,transparent 55%,#000 56%)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+nav{left:50%;right:auto;transform:translateX(-50%);width:min(320px,90%);bottom:calc(14px + env(safe-area-inset-bottom,0px));border-radius:99px;padding:6px;border:1px solid var(--ln);box-shadow:0 10px 30px rgba(10,30,70,.2)}
+nav button{border-radius:99px}
+nav{width:min(420px,94%)}
+nav button{font-size:12px;padding:8px 2px;line-height:1.5}
+progress.bud{width:100%;height:10px;accent-color:var(--ac)}
+progress.over{accent-color:var(--out)}
+</style>
+</head>
+<body>
+<main>
+<h1>Halo, Shafa</h1>
+<div class="mu sub" id="now"></div>
+<section id="home">
+<div class="card" id="warn" role="status" hidden>Sudah lebih dari 30 hari belum cadangan. Buka menu Atur lalu tekan Buat cadangan.</div>
+<div class="card hero"><div>Keluar hari ini</div><div class="big" id="today"></div><div id="bal"></div><div id="jt" style="margin-top:12px"></div></div>
+<div class="card"><div class="row"><b>Target tabungan</b><span class="mu" id="gl"></span></div><progress id="gp" max="100" value="0" style="width:100%;height:14px;accent-color:var(--ac);margin-top:10px"></progress><div class="mu" id="gs"></div>
+</div>
+<div class="card">
+<div class="chips seg" id="segT"></div>
+<input id="amt" inputmode="numeric" placeholder="Jumlah (Rp)" aria-label="Jumlah">
+<div class="row"><select hidden id="type" aria-label="Jenis"><option>Keluar</option><option>Masuk</option></select>
+<select hidden id="cat" aria-label="Kategori"><option>Makan</option><option>Jajan</option><option>Transport</option><option>Belanja</option><option>Tagihan</option><option>Tabungan</option><option>Pemasukan</option><option>Lainnya</option></select></div>
+<div class="chips" id="quick"><button type="button">+5rb</button><button type="button">+10rb</button><button type="button">+20rb</button><button type="button">+50rb</button></div>
+<div class="chips" id="segC"></div>
+<input id="date" type="date" aria-label="Tanggal">
+<input id="note" placeholder="Keterangan (boleh kosong)" aria-label="Keterangan">
+<button id="add">Simpan</button>
+<div class="mu" id="msg" role="status"></div>
+</div>
+<div class="card"><b>Catatan terbaru</b><div id="list"></div></div>
+</section>
+<section id="recap" hidden>
+<div class="card"><input id="month" type="month" aria-label="Bulan"><div id="donut"></div><div id="sum"></div></div>
+<div class="card"><b>Rekap harian</b><div id="days"></div></div>
+
+</section>
+<section id="budget" hidden><div class="card"><b>Anggaran bulan ini</b><div class="mu">Isi batas tiap kategori. Kosongkan kalau tidak perlu.</div><div id="bud"></div></div></section>
+<section id="conf" hidden><div class="card"><b>Jatah & target</b><input id="lim" inputmode="numeric" placeholder="Jatah belanja per hari (Rp)" aria-label="Jatah harian"><input id="gn" placeholder="Nama target, misalnya Liburan" aria-label="Nama target"><input id="ga" inputmode="numeric" placeholder="Jumlah target (Rp)" aria-label="Jumlah target"><button id="ss">Simpan pengaturan</button></div>
+<div class="card"><b>Cadangan data</b><div class="mu">Salin teks cadangan lalu simpan di Notes. Untuk memulihkan, tempel di sini lalu tekan Pulihkan.</div>
+<textarea id="bk" rows="3" aria-label="Teks cadangan"></textarea><button id="exp">Buat cadangan</button><button id="imp">Pulihkan</button></div></section>
+</main>
+<nav><button class="on" data-v="home">✏️<br>Catat</button><button data-v="recap">📊<br>Rekap</button><button data-v="budget">🎯<br>Anggaran</button><button data-v="conf">⚙️<br>Atur</button></nav>
+<script>
+const $=id=>document.getElementById(id),K='dompet-shafa';
+let data=[];try{data=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+let set={lim:0,gn:'',ga:0};try{Object.assign(set,JSON.parse(localStorage.getItem(K+'-set')))}catch(e){}
+const num=v=>Number(String(v).replace(/\D/g,'')),saveSet=()=>{try{localStorage.setItem(K+'-set',JSON.stringify(set));return true}catch(e){return false}};
+function goals(){const used=sum(data.filter(x=>x.d===today&&x.c!=='Tabungan'),'Keluar'),left=set.lim-used,got=sum(data.filter(x=>x.c==='Tabungan'),'Keluar');
+$('jt').textContent=!set.lim?'Jatah harian belum diatur':left>=0?'Sisa jatah hari ini: '+rp(left):'Lewat jatah '+rp(-left);
+$('gl').textContent=set.gn;const p=set.ga?Math.min(100,got/set.ga*100):0;$('gp').value=p;
+$('gs').textContent=set.ga?rp(got)+' dari '+rp(set.ga)+' ('+Math.floor(p)+'%)':'Belum ada target. Catat tabungan sebagai Keluar, kategori Tabungan.'}
+const rp=n=>(n<0?'-':'')+'Rp'+Math.abs(n).toLocaleString('id-ID');
+const iso=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};let today=iso(),edit=null;
+$('date').value=today;$('month').value=today.slice(0,7);
+const sum=(a,t)=>a.filter(x=>x.t===t).reduce((s,x)=>s+x.a,0);
+function save(){try{localStorage.setItem(K,JSON.stringify(data));return true}catch(e){return false}}
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+function line(label,val,cls){const r=el('div','row item','');r.append(el('span','',label),el('b',cls||'',val));return r}
+const E={Makan:'🍜',Jajan:'🧋',Transport:'🛵',Belanja:'🛍️',Tagihan:'🧾',Tabungan:'💎',Pemasukan:'💰',Lainnya:'✨'},P=['#0b3a82','#1668d6','#69a7f5','#13805a','#4bb7a8','#6a6fc9','#d9a441','#8a97ab'];
+function chips(box,id,icons){const B=$(box),S=$(id);B.textContent='';[...S.options].forEach(o=>{const b=el('button',o.value===S.value?'on':'',o.value);b.type='button';if(icons)b.prepend(el('span','',E[o.value]));b.onclick=()=>{S.value=o.value;if(S.onchange)S.onchange();paint()};B.append(b)})}
+function paint(){chips('segT','type');chips('segC','cat',true)}
+$('now').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function budgets(){const B=$('bud'),m=data.filter(x=>x.t==='Keluar'&&x.d.startsWith(today.slice(0,7)));B.textContent='';set.b=set.b||{};
+['Makan','Jajan','Transport','Belanja','Tagihan','Lainnya'].forEach(k=>{const used=sum(m.filter(x=>x.c===k),'Keluar'),max=set.b[k]||0,w=el('div','item',''),i=el('input','',''),p=el('progress','bud'+(max&&used>max?' over':''),'');
+p.max=max||1;p.value=max?Math.min(used,max):0;i.inputMode='numeric';i.placeholder='Batas sebulan (Rp)';i.setAttribute('aria-label','Batas '+k);i.value=max?max.toLocaleString('id-ID'):'';
+i.onchange=()=>{set.b[k]=num(i.value);saveSet();budgets()};
+w.append(line(E[k]+' '+k,rp(used)),p,el('div','mu',!max?'Belum ada batas':used>max?'Lewat '+rp(used-max):'Sisa '+rp(max-used)),i);B.append(w)})}
+function render(){
+goals();budgets();
+let last=0;try{last=+localStorage.getItem(K+'-bk')||0;if(!last&&data.length){last=Date.now();localStorage.setItem(K+'-bk',last)}}catch(e){}
+$('warn').hidden=!last||Date.now()-last<2592e6;
+$('today').textContent=rp(sum(data.filter(x=>x.d===today),'Keluar'));
+$('bal').textContent='Sisa uang: '+rp(sum(data,'Masuk')-sum(data,'Keluar'));
+const L=$('list');L.textContent='';
+const s=[...data].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,30);
+if(!s.length)L.append(el('div','mu item','Belum ada catatan. Isi jumlah di atas lalu tekan Simpan.'));
+s.forEach(x=>{const r=el('div','row item',''),i=el('div','',''),b=el('button','x','✕');i.style.flex=1;
+i.append(el('div','',x.c+(x.n?' · '+x.n:'')),el('div','mu',x.d));
+b.setAttribute('aria-label','Hapus');
+b.onclick=()=>{if(b.textContent==='✕'){b.textContent='Hapus?';return}data.splice(data.indexOf(x),1);if(edit===x)done();save();render()};
+const e=el('button','x','✎');e.setAttribute('aria-label','Ubah');
+e.onclick=()=>{edit=x;$('amt').value=x.a.toLocaleString('id-ID');$('type').value=x.t;$('cat').value=x.c;$('date').value=x.d;$('note').value=x.n;paint();$('add').textContent='Simpan perubahan';$('msg').textContent='Sedang mengubah catatan.';scrollTo(0,0)};
+r.append(el('span','ic',E[x.c]||'✨'),i,el('b',x.t==='Masuk'?'in':'out',rp(x.a)),e,b);L.append(r)});
+const m=data.filter(x=>x.d.startsWith($('month').value)),S=$('sum');S.textContent='';
+S.append(line('Masuk',rp(sum(m,'Masuk')),'in'),line('Keluar',rp(sum(m,'Keluar')),'out'),line('Selisih',rp(sum(m,'Masuk')-sum(m,'Keluar'))));
+const c={};m.filter(x=>x.t==='Keluar').forEach(x=>c[x.c]=(c[x.c]||0)+x.a);
+const t=sum(m,'Keluar');let p=0;const g=[];
+Object.entries(c).sort((a,b)=>b[1]-a[1]).forEach(([k,v],n)=>{g.push(P[n%8]+' '+p+'% '+(p+=v/t*100)+'%');const l=line(k,rp(v)),q=el('i','dot','');q.style.background=P[n%8];l.firstChild.prepend(q);S.append(l)});
+$('donut').hidden=!g.length;$('donut').style.background='conic-gradient('+g+')';
+const y=$('month').value.slice(0,4);S.append(line('Total keluar tahun '+y,rp(sum(data.filter(x=>x.d.startsWith(y)),'Keluar')),'out'));
+const q=new Date($('month').value+'-15');q.setMonth(q.getMonth()-1);const pm=q.toISOString().slice(0,7),before=sum(data.filter(x=>x.d.startsWith(pm)),'Keluar'),diff=t-before;
+S.append(line('Keluar bulan sebelumnya',rp(before)));if(before)S.append(line(diff>0?'Lebih boros':'Lebih hemat',rp(Math.abs(diff)),diff>0?'out':'in'));
+const D=$('days');D.textContent='';
+[...new Set(m.map(x=>x.d))].sort().reverse().forEach(k=>{const h=m.filter(x=>x.d===k);D.append(line(k,'Keluar '+rp(sum(h,'Keluar'))));h.forEach(x=>D.append(el('div','mu',x.c+(x.n?' · '+x.n:'')+' — '+(x.t==='Masuk'?'+':'-')+rp(x.a))))});
+if(!m.length)D.append(el('div','mu item','Belum ada catatan di bulan ini.'));
+}
+$('add').onclick=()=>{const a=Number($('amt').value.replace(/\D/g,''));
+if(!a||!$('date').value){$('msg').textContent='Isi jumlah dan tanggal dulu.';return}
+const v={a,t:$('type').value,c:$('cat').value,d:$('date').value,n:$('note').value.trim()};if(edit){Object.assign(edit,v);done()}else data.push(v);
+$('msg').textContent=save()?'Tersimpan.':'Tidak bisa menyimpan di perangkat ini.';
+$('amt').value=$('note').value='';render()};
+function done(){edit=null;$('add').textContent='Simpan';$('msg').textContent='';$('amt').value=$('note').value='';$('date').value=today}
+function refresh(){const t=iso();if(t===today)return;if($('date').value===today)$('date').value=t;today=t;$('month').value=t.slice(0,7);$('now').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});render()}
+document.addEventListener('visibilitychange',refresh);addEventListener('focus',refresh);setInterval(refresh,60000);
+$('type').onchange=()=>$('cat').value=$('type').value==='Masuk'?'Pemasukan':'Makan';
+$('month').onchange=render;
+$('amt').oninput=e=>{const n=e.target.value.replace(/\D/g,'');e.target.value=n?Number(n).toLocaleString('id-ID'):''};
+paint();
+[...$('quick').children].forEach(b=>b.onclick=()=>{$('amt').value=(num($('amt').value)+num(b.textContent)*1000).toLocaleString('id-ID')});
+$('lim').value=set.lim||'';$('gn').value=set.gn;$('ga').value=set.ga||'';
+$('ss').onclick=()=>{Object.assign(set,{lim:num($('lim').value),gn:$('gn').value.trim(),ga:num($('ga').value)});$('ss').textContent=saveSet()?'Tersimpan ✓':'Gagal menyimpan';goals()};
+$('exp').onclick=()=>{$('bk').value=JSON.stringify({data,set});$('bk').select();try{localStorage.setItem(K+'-bk',Date.now());navigator.clipboard.writeText($('bk').value)}catch(e){}render()};
+$('imp').onclick=()=>{try{const j=JSON.parse($('bk').value),v=Array.isArray(j)?j:j.data;if(!Array.isArray(v)||!v.every(x=>x&&typeof x.a==='number'&&typeof x.d==='string'))throw 0;data=v;if(j.set){Object.assign(set,j.set);saveSet()}save();render();$('bk').value='Data dipulihkan.'}catch(e){$('bk').value='Teks cadangan tidak valid.'}};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(o=>o.classList.toggle('on',o===b));['home','recap','budget','conf'].forEach(v=>$(v).hidden=b.dataset.v!==v);scrollTo(0,0)});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
